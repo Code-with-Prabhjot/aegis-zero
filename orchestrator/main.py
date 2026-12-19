@@ -16,7 +16,7 @@ import uuid
 from typing import Dict, List, Optional, Any
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect, status
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 logger = logging.getLogger("orchestrator.main")
@@ -205,6 +205,14 @@ async def healthz():
         "version": "2.0.0",
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
+
+
+@app.head("/healthz")
+async def healthz_head():
+    """
+    Lightweight HEAD health probe with an empty body.
+    """
+    return Response(status_code=200)
 
 
 @app.get("/api/telemetry")

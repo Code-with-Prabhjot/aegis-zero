@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getApiBaseUrl } from "@/lib/config";
 import Orb from "./Orb";
 import "./landing.css";
 
@@ -160,6 +161,10 @@ export default function Landing() {
   const orbRef = useRef<HTMLDivElement>(null);
   const target = useRef<number[]>([28, 0, 1]);
   const cur = useRef<number[]>([28, 0, 1]);
+
+  useEffect(() => {
+    fetch(`${getApiBaseUrl()}/healthz`, { cache: "no-store" }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const io = new IntersectionObserver(
