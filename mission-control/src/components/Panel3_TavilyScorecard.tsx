@@ -27,26 +27,26 @@ export function Panel3_TavilyScorecard({
   const staleCount = claims.filter((c) => c.is_stale).length;
 
   return (
-    <div className="flex flex-col h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
+    <div className="flex flex-col lg:h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
       {/* Panel Top Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
             <Search className="w-3.5 h-3.5 text-cosmicFuchsia" />
           </div>
-          <h2 className="text-xs font-display tracking-wider text-purple-100 uppercase">
+          <h2 className="text-[11px] sm:text-xs font-display tracking-wider text-purple-100 uppercase leading-snug min-w-0">
             Tavily Live Verification Scorecard (PS-06)
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           {staleCount > 0 ? (
-            <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-brandRose/70 text-brandRose font-semibold animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.3)]">
-              <AlertCircle className="w-3.5 h-3.5 text-brandRose" />
+            <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-brandRose/70 text-brandRose font-semibold animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.3)] whitespace-nowrap">
+              <AlertCircle className="w-3.5 h-3.5 text-brandRose flex-shrink-0" />
               {staleCount} STALE APIS DETECTED
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-brandGreen/60 text-brandGreen font-semibold shadow-[0_0_8px_rgba(16,185,129,0.2)]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-brandGreen" />
+            <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-brandGreen/60 text-brandGreen font-semibold shadow-[0_0_8px_rgba(16,185,129,0.2)] whitespace-nowrap">
+              <CheckCircle2 className="w-3.5 h-3.5 text-brandGreen flex-shrink-0" />
               ALL CLAIMS VERIFIED FRESH
             </span>
           )}
@@ -54,7 +54,7 @@ export function Panel3_TavilyScorecard({
       </div>
 
       {/* Main Container */}
-      <div className="p-3.5 space-y-3 flex-1 min-h-0 overflow-y-auto bg-[#070412]/80">
+      <div className="p-3 sm:p-3.5 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto bg-[#070412]/80">
         {/* Formula Banner (Developer Mode) or Clean Status Header (Simple Mode) */}
         {mode === "developer" ? (
           <div className="p-2.5 rounded-xl bg-[#120a26]/80 border border-purple-500/20 flex flex-wrap items-center justify-between text-[11px] font-mono text-purple-300/80 gap-2">
@@ -67,7 +67,7 @@ export function Panel3_TavilyScorecard({
             <span className="text-purple-400/60 font-semibold">Threshold F &lt; 70 = STALE</span>
           </div>
         ) : (
-          <div className="p-2.5 rounded-xl bg-[#120a26]/70 border border-purple-500/20 flex items-center justify-between text-xs font-mono text-purple-200">
+          <div className="p-2.5 rounded-xl bg-[#120a26]/70 border border-purple-500/20 flex flex-wrap items-center justify-between gap-1.5 text-xs font-mono text-purple-200">
             <span>Real-Time Web API Verification:</span>
             <span className="text-emerald-400 font-bold">
               {staleCount === 0 ? "All Code Claims Fresh" : `${staleCount} Outdated API Flagged`}
@@ -90,7 +90,7 @@ export function Panel3_TavilyScorecard({
               >
                 {/* Claim Statement & Status Badge */}
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                  <div className="flex-1 min-w-[200px]">
+                  <div className="w-full sm:w-auto sm:flex-1 min-w-0 sm:min-w-[200px]">
                     <div className="flex items-center gap-2 mb-1.5">
                       <span className="text-[10px] font-mono text-purple-300/60 uppercase">
                         Claim {claim.claim_id}
@@ -151,13 +151,13 @@ export function Panel3_TavilyScorecard({
                     <span>A_sem: {(claim.semantic_agreement * 100).toFixed(0)}%</span>
                   </div>
 
-                  <div className="flex items-center gap-1 text-purple-300/70 justify-start sm:justify-end">
+                  <div className="flex items-center gap-1 text-purple-300/70 justify-start sm:justify-end min-w-0">
                     <BookOpen className="w-3.5 h-3.5 text-cosmicFuchsia flex-shrink-0" />
                     <a
                       href={claim.citation_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-purple-200 hover:text-white hover:underline truncate max-w-[220px] flex items-center gap-1"
+                      className="text-purple-200 hover:text-white hover:underline truncate max-w-full sm:max-w-[220px] flex items-center gap-1 min-w-0"
                       title={claim.citation_title}
                     >
                       <span className="truncate">{claim.citation_title}</span>
@@ -169,16 +169,16 @@ export function Panel3_TavilyScorecard({
                 {/* 1-Click Apply Tavily Fresh Patch Trigger */}
                 {!isFresh && !claim.applied && claim.suggested_patch && (
                   <div className="mt-2.5 pt-2 border-t border-rose-500/30 flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-[11px] font-mono text-rose-200">
+                    <div className="text-[11px] font-mono text-rose-200 min-w-0 w-full sm:w-auto">
                       <span>Upgrade: </span>
-                      <code className="text-emerald-400 font-semibold bg-black/50 px-1.5 py-0.5 rounded border border-purple-500/20">
+                      <code className="block sm:inline mt-1 sm:mt-0 text-emerald-400 font-semibold bg-black/50 px-2 sm:px-1.5 py-1 sm:py-0.5 rounded border border-purple-500/20 overflow-x-auto whitespace-pre max-w-full">
                         {claim.suggested_patch}
                       </code>
                     </div>
 
                     <button
                       onClick={() => onApplyFreshPatch(claim.claim_id)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-mono text-xs font-bold transition-all shadow-[0_0_12px_rgba(16,185,129,0.3)] active:scale-95 cursor-pointer border border-emerald-400/60"
+                      className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-mono text-xs font-bold transition-all shadow-[0_0_12px_rgba(16,185,129,0.3)] active:scale-95 cursor-pointer border border-emerald-400/60"
                     >
                       <Wrench className="w-3.5 h-3.5 text-white" />
                       <span>[Apply Tavily Fresh Patch]</span>

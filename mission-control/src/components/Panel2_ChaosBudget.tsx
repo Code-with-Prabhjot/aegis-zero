@@ -33,20 +33,20 @@ export function Panel2_ChaosBudget({
     telemetry.gatewayStatus === "CHAOS_INJECTED" || telemetry.circuitBreakerTripped;
 
   return (
-    <div className="flex flex-col h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
+    <div className="flex flex-col lg:h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
       {/* Panel Top Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center flex-shrink-0">
             <Flame className="w-3.5 h-3.5 text-brandRose" />
           </div>
-          <h2 className="text-xs font-display tracking-wider text-purple-100 uppercase">
+          <h2 className="text-[11px] sm:text-xs font-display tracking-wider text-purple-100 uppercase leading-snug min-w-0">
             02 // Bifrost Gateway Resilience &amp; Pre-Flight Budget Controls
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <span
-            className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border font-semibold ${
+            className={`text-[9px] sm:text-[10px] font-mono px-2.5 py-0.5 rounded-full border font-semibold whitespace-nowrap ${
               isChaos
                 ? "bg-rose-950/80 border-brandRose/80 text-brandRose animate-pulse shadow-[0_0_8px_rgba(244,63,94,0.3)]"
                 : "bg-emerald-950/70 border-brandGreen/60 text-brandGreen"
@@ -58,12 +58,12 @@ export function Panel2_ChaosBudget({
       </div>
 
       {/* Main Container: 50% / 50% 2-Column Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 md:p-5 flex-1 min-h-0 overflow-y-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-4 p-3 sm:p-4 md:p-5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
         {/* LEFT COLUMN: 50% -> Judge 1-Click Chaos Simulator & Multi-Tier Routing Chain */}
-        <div className="bg-[#0e0722]/85 border border-purple-500/20 rounded-xl p-4 flex flex-col justify-between space-y-4">
+        <div className="bg-[#0e0722]/85 border border-purple-500/20 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between space-y-4 min-w-0">
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-cosmicFuchsia font-semibold">
                   Resilience Engine // Bifrost AI Gateway
                 </span>
@@ -84,18 +84,18 @@ export function Panel2_ChaosBudget({
             </p>
 
             {/* High-Impact Chaos Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={onTriggerChaos}
                 disabled={isChaos}
-                className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 px-4 py-3 rounded-full font-mono text-xs font-bold transition-all shadow-md active:scale-95 ${
+                className={`w-full sm:w-auto sm:flex-1 sm:min-w-[200px] flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-full font-mono text-[11px] sm:text-xs font-bold transition-all shadow-md active:scale-95 ${
                   isChaos
                     ? "bg-rose-950/40 border border-rose-900/60 text-rose-500/60 cursor-not-allowed opacity-60"
                     : "bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.4)] border border-rose-400 cursor-pointer"
                 }`}
               >
-                <ServerOff className="w-4 h-4" />
+                <ServerOff className="w-4 h-4 flex-shrink-0" />
                 <span>[SIMULATE HTTP 429 OUTAGE]</span>
               </button>
 
@@ -103,21 +103,21 @@ export function Panel2_ChaosBudget({
                 type="button"
                 onClick={onResetChaos}
                 disabled={!isChaos}
-                className={`flex items-center justify-center gap-2 px-4 py-3 rounded-full font-mono text-xs font-semibold transition-all border ${
+                className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-full font-mono text-[11px] sm:text-xs font-semibold transition-all border ${
                   isChaos
                     ? "bg-[#180f33] border-brandGreen/60 text-brandGreen hover:bg-emerald-950/40 cursor-pointer shadow-[0_0_12px_rgba(16,185,129,0.25)] active:scale-95"
                     : "bg-[#100924]/40 border-purple-900/30 text-purple-400/40 cursor-not-allowed"
                 }`}
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>RESTORE PRIMARY</span>
               </button>
             </div>
 
             {/* Sub-180ms Failover HUD Banner */}
             {isChaos && (
-              <div className="p-3 rounded-xl bg-rose-950/50 border border-brandRose/70 flex items-center justify-between text-xs font-mono shadow-[0_0_15px_rgba(244,63,94,0.2)]">
-                <div className="flex items-center gap-2 text-rose-100">
+              <div className="p-3 rounded-xl bg-rose-950/50 border border-brandRose/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono shadow-[0_0_15px_rgba(244,63,94,0.2)]">
+                <div className="flex flex-wrap items-center gap-2 text-rose-100">
                   <Clock className="w-4 h-4 text-brandRose animate-spin" />
                   <span>
                     FAILOVER LATENCY:{" "}
@@ -138,12 +138,12 @@ export function Panel2_ChaosBudget({
 
           {/* Visual Multi-Tier Routing Chain (Developer) or Clean Status Card (Simple) */}
           {mode === "simple" ? (
-            <div className="bg-[#120a26]/80 p-4 rounded-xl border border-purple-500/20 space-y-2.5">
+            <div className="bg-[#120a26]/80 p-3.5 sm:p-4 rounded-xl border border-purple-500/20 space-y-2.5">
               <span className="text-[10px] font-mono uppercase text-purple-300/60 block">
                 Live Active Provider Status:
               </span>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`w-3 h-3 rounded-full flex-shrink-0 ${
                       isChaos
@@ -151,8 +151,8 @@ export function Panel2_ChaosBudget({
                         : "bg-brandGreen shadow-[0_0_8px_#10b981]"
                     }`}
                   />
-                  <div>
-                    <h4 className="text-sm font-bold text-white font-mono">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-white font-mono break-words">
                       {isChaos ? `${MODELS.fallback} (Failover)` : `${MODELS.frontier} (Primary)`}
                     </h4>
                     <p className="text-xs text-purple-300/70">
@@ -178,7 +178,7 @@ export function Panel2_ChaosBudget({
               <span className="text-[10px] font-mono text-purple-300/60 uppercase block">
                 Multi-Tier Routing Chain Topology:
               </span>
-              <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                 {/* Tier 1 Primary */}
                 <div
                   className={`p-2.5 rounded-xl border transition-all ${
@@ -237,16 +237,16 @@ export function Panel2_ChaosBudget({
           )}
 
           {/* Resilience Telemetry Footer */}
-          <div className="grid grid-cols-3 gap-2 text-center font-mono pt-2 border-t border-purple-500/20 text-xs">
-            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center font-mono pt-2 border-t border-purple-500/20 text-[11px] sm:text-xs">
+            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
               <span className="text-[9px] text-purple-300/60 block uppercase">Bifrost Uptime</span>
               <span className="text-brandGreen font-bold font-display">99.99%</span>
             </div>
-            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
               <span className="text-[9px] text-purple-300/60 block uppercase">Failover Target</span>
               <span className="text-white font-bold font-display">&lt;180ms</span>
             </div>
-            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+            <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
               <span className="text-[9px] text-purple-300/60 block uppercase">Session Loss</span>
               <span className="text-cosmicFuchsia font-bold font-display">0.00%</span>
             </div>
@@ -254,10 +254,10 @@ export function Panel2_ChaosBudget({
         </div>
 
         {/* RIGHT COLUMN: 50% -> Pre-Flight Financial Budget Ledger & Real-Time Sparkline */}
-        <div className="bg-[#0e0722]/85 border border-purple-500/20 rounded-xl p-4 flex flex-col justify-between space-y-3">
+        <div className="bg-[#0e0722]/85 border border-purple-500/20 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between space-y-3 min-w-0">
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-brandAmber font-semibold">
                   Cost Governance // Submodular Knapsack
                 </span>
@@ -296,7 +296,7 @@ export function Panel2_ChaosBudget({
                 className="w-full h-2.5 bg-[#170e30] rounded-lg appearance-none cursor-pointer accent-cosmicFuchsia focus:outline-none"
               />
 
-              <div className="flex justify-between text-[10px] font-mono text-purple-300/60 pt-0.5">
+              <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-[9px] sm:text-[10px] font-mono text-purple-300/60 pt-0.5">
                 <span>$0.00 (Hard Halt)</span>
                 <span className="text-amber-400/80">$0.08 (Micro Down-Route)</span>
                 <span className="text-emerald-400/80">$1.00 (Frontier Max)</span>
@@ -306,8 +306,8 @@ export function Panel2_ChaosBudget({
             {/* Simple Mode: Clean Progress Bar & Safeguard Status */}
             {mode === "simple" && (
               <div className="space-y-3">
-                <div className="bg-[#080312]/90 p-4 rounded-xl border border-purple-500/30 space-y-3 shadow-inner">
-                  <div className="flex justify-between items-center text-xs font-mono">
+                <div className="bg-[#080312]/90 p-3.5 sm:p-4 rounded-xl border border-purple-500/30 space-y-3 shadow-inner">
+                  <div className="flex flex-wrap justify-between items-center gap-1 text-xs font-mono">
                     <span className="text-purple-300/80 font-semibold">Remaining Session Budget</span>
                     <span className="text-emerald-400 font-bold text-sm">
                       ${Math.max(0, telemetry.userLimitUsd - telemetry.cumulativeCostUsd).toFixed(4)} USD Left
@@ -348,12 +348,12 @@ export function Panel2_ChaosBudget({
             {mode === "developer" && (
               <>
                 <div className="bg-[#080312]/90 p-3 rounded-xl border border-purple-500/30 space-y-2 shadow-inner">
-              <div className="flex items-center justify-between text-[11px] font-mono">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono">
                 <div className="flex items-center gap-1.5 text-purple-200">
-                  <Activity className="w-3.5 h-3.5 text-cosmicFuchsia" />
+                  <Activity className="w-3.5 h-3.5 text-cosmicFuchsia flex-shrink-0" />
                   <span className="font-semibold">Turn-by-Turn Telemetry Sparkline</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-[10px]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px]">
                   <span className="flex items-center gap-1 text-emerald-300 font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#10b981]" />
                     Savings: -{telemetry.tokenSavingsPct}%
@@ -465,7 +465,7 @@ export function Panel2_ChaosBudget({
                 </svg>
 
                 {/* Sub-180ms Spike Badge on Chart */}
-                <div className="absolute top-1 left-[150px] bg-rose-950/90 border border-brandRose/80 text-[8px] font-mono text-rose-200 px-1.5 py-0.2 rounded shadow">
+                <div className="absolute top-1 left-1/2 -translate-x-1/2 lg:left-[150px] lg:translate-x-0 bg-rose-950/90 border border-brandRose/80 text-[8px] font-mono text-rose-200 px-1.5 py-0.2 rounded shadow whitespace-nowrap">
                   178ms spike &rarr; 138ms recovery
                 </div>
               </div>
@@ -520,15 +520,15 @@ export function Panel2_ChaosBudget({
                 Pre-Call Ledger Breakdown:
               </span>
               <div className="bg-[#090514]/80 rounded-xl border border-purple-500/20 p-2.5 space-y-1.5">
-                <div className="flex justify-between items-center text-purple-200">
+                <div className="flex flex-wrap justify-between items-center gap-1.5 text-purple-200">
                   <span>Cumulative Incurred Spend (&sum; C_k):</span>
                   <span className="font-bold">${telemetry.cumulativeCostUsd.toFixed(4)}</span>
                 </div>
-                <div className="flex justify-between items-center text-purple-200">
+                <div className="flex flex-wrap justify-between items-center gap-1.5 text-purple-200">
                   <span>Worst-Case Turn Reservation (&Ccirc;_i):</span>
                   <span className="font-bold text-brandAmber">$0.0240</span>
                 </div>
-                <div className="flex justify-between items-center text-purple-200">
+                <div className="flex flex-wrap justify-between items-center gap-1.5 text-purple-200">
                   <span>Enforcement Decision:</span>
                   <span
                     className={`font-bold px-2 py-0.5 rounded text-[10px] ${

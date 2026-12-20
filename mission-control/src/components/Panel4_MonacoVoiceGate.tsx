@@ -52,6 +52,7 @@ export function Panel4_MonacoVoiceGate({
   const [isListening, setIsListening] = useState(false);
   const [speechTranscript, setSpeechTranscript] = useState<string | null>(null);
   const [voiceApproved, setVoiceApproved] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
   const [waveformBars, setWaveformBars] = useState<number[]>([
     12, 28, 45, 20, 60, 35, 75, 40, 25, 55, 30, 15,
   ]);
@@ -59,6 +60,15 @@ export function Panel4_MonacoVoiceGate({
   // Ref to hold the mounted Monaco DiffEditor instance
   const diffEditorRef = useRef<any>(null);
   const recognitionRef = useRef<any>(null);
+
+  // Switch Monaco DiffEditor to unified inline diff on narrow viewports (< 768px)
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsCompactViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Reset voice approval state whenever a new quarantined action arrives
   useEffect(() => {
@@ -244,31 +254,31 @@ export function Panel4_MonacoVoiceGate({
 
   return (
     <div
-      className={`flex flex-col h-full bg-[#0d081c]/75 backdrop-blur-xl border rounded-2xl overflow-hidden transition-all duration-300 ${
+      className={`flex flex-col lg:h-full bg-[#0d081c]/75 backdrop-blur-xl border rounded-2xl overflow-hidden transition-all duration-300 ${
         isQuarantined
           ? "border-rose-500/40 shadow-[0_0_30px_rgba(244,63,94,0.18)]"
           : "border-purple-500/25 shadow-[0_0_30px_rgba(139,92,246,0.1)]"
       }`}
     >
       {/* Panel Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#140b2b]/70 border-b border-purple-500/20">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
             <FileDiff className="w-3.5 h-3.5 text-cosmicFuchsia" />
           </div>
-          <h2 className="text-xs font-display tracking-wider text-purple-100 uppercase">
+          <h2 className="text-[11px] sm:text-xs font-display tracking-wider text-purple-100 uppercase leading-snug min-w-0">
             Monaco Diff Inspector &amp; Omnidimension Voice Gate
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           {isQuarantined ? (
-            <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-brandRose/70 text-brandRose font-semibold animate-pulse shadow-[0_0_10px_rgba(244,63,94,0.3)]">
-              <ShieldAlert className="w-3.5 h-3.5 text-brandRose" />
+            <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-brandRose/70 text-brandRose font-semibold animate-pulse shadow-[0_0_10px_rgba(244,63,94,0.3)] whitespace-nowrap">
+              <ShieldAlert className="w-3.5 h-3.5 text-brandRose flex-shrink-0" />
               MUTATION QUARANTINED
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-brandGreen/60 text-brandGreen font-semibold shadow-[0_0_10px_rgba(16,185,129,0.2)]">
-              <ShieldCheck className="w-3.5 h-3.5 text-brandGreen" />
+            <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-brandGreen/60 text-brandGreen font-semibold shadow-[0_0_10px_rgba(16,185,129,0.2)] whitespace-nowrap">
+              <ShieldCheck className="w-3.5 h-3.5 text-brandGreen flex-shrink-0" />
               HMAC APPROVED &amp; COMMITTED
             </span>
           )}
@@ -276,7 +286,13 @@ export function Panel4_MonacoVoiceGate({
       </div>
 
       {/* Main Diff Editor View */}
-      <div className="flex-1 min-h-[220px] relative bg-[#090614] overflow-hidden">
+      {quarantinedAction && (
+        <div className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 bg-[#0d081c]/95 border-b border-purple-500/20 text-[10px] font-mono text-purple-200 min-w-0">
+          <FileCode className="w-3 h-3 text-cosmicFuchsia flex-shrink-0" />
+          <span className="truncate">Target: {quarantinedAction.command_or_path}</span>
+        </div>
+      )}
+      <div className="h-[300px] sm:h-[340px] lg:h-auto lg:flex-1 min-h-[260px] relative bg-[#090614] overflow-hidden">
         {quarantinedAction ? (
           <DiffEditor
             height="100%"
@@ -293,9 +309,10 @@ export function Panel4_MonacoVoiceGate({
             options={{
               readOnly: true,
               minimap: { enabled: false },
-              fontSize: 12,
+              fontSize: isCompactViewport ? 11 : 12,
               scrollBeyondLastLine: false,
-              renderSideBySide: true,
+              renderSideBySide: !isCompactViewport,
+              wordWrap: isCompactViewport ? "on" : "off",
               smoothScrolling: true,
               lineNumbersMinChars: 3,
             }}
@@ -312,16 +329,16 @@ export function Panel4_MonacoVoiceGate({
 
         {/* Floating Target File Badge */}
         {quarantinedAction && (
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d081c]/90 backdrop-blur-md border border-purple-500/30 text-[10px] font-mono text-purple-200 shadow-lg">
-            <FileCode className="w-3 h-3 text-cosmicFuchsia" />
-            <span>Target: {quarantinedAction.command_or_path}</span>
+          <div className="hidden sm:flex absolute top-2.5 right-2.5 items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d081c]/90 backdrop-blur-md border border-purple-500/30 text-[10px] font-mono text-purple-200 shadow-lg max-w-[calc(100%-1.25rem)]">
+            <FileCode className="w-3 h-3 text-cosmicFuchsia flex-shrink-0" />
+            <span className="truncate">Target: {quarantinedAction.command_or_path}</span>
           </div>
         )}
       </div>
 
       {/* HMAC-SHA256 Quarantine & Voice Biometric Approval Drawer */}
       <div
-        className={`p-3.5 border-t transition-colors ${
+        className={`p-3 sm:p-3.5 border-t transition-colors ${
           isQuarantined
             ? "bg-rose-950/25 border-rose-500/30"
             : "bg-[#100a24]/80 border-purple-500/20"
@@ -329,7 +346,7 @@ export function Panel4_MonacoVoiceGate({
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           {/* HMAC Token Verification Info & Audit Ledger Controls */}
-          <div className="md:col-span-7 space-y-1.5">
+          <div className="md:col-span-7 space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono text-purple-300/70 uppercase">
                 Cryptographic Gate:
@@ -406,7 +423,7 @@ export function Panel4_MonacoVoiceGate({
           </div>
 
           {/* Omnidimension Voice Approval HUD & Trigger */}
-          <div className="md:col-span-5 flex flex-col items-end justify-center space-y-2">
+          <div className="md:col-span-5 flex flex-col items-stretch md:items-end justify-center space-y-2 min-w-0">
             {/* Audio Waveform + Acoustic Readout */}
             <div className="w-full flex items-center justify-between gap-2 bg-[#090614]/80 p-2 rounded-xl border border-purple-500/25">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -435,12 +452,12 @@ export function Panel4_MonacoVoiceGate({
             </div>
 
             {/* Approval Action Buttons */}
-            <div className="flex items-center gap-2 w-full justify-end">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full justify-stretch sm:justify-end">
               {/* Omnidimension Voice Button */}
               <button
                 onClick={handleToggleVoice}
                 disabled={!isQuarantined}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold transition-all border shadow-sm active:scale-95 ${
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-full text-xs font-mono font-semibold transition-all border shadow-sm active:scale-95 whitespace-nowrap ${
                   !isQuarantined
                     ? "bg-purple-950/20 border-purple-900/30 text-purple-400/40 cursor-default"
                     : isListening
@@ -475,7 +492,7 @@ export function Panel4_MonacoVoiceGate({
                   }
                 }}
                 disabled={!isQuarantined}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all border shadow-md active:scale-95 ${
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-full text-xs font-mono font-bold transition-all border shadow-md active:scale-95 whitespace-nowrap ${
                   !isQuarantined
                     ? "bg-emerald-950/30 border-emerald-900/40 text-emerald-500/50 cursor-default"
                     : "bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white border-emerald-400/60 shadow-[0_0_15px_rgba(16,185,129,0.35)]"

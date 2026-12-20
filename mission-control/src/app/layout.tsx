@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "AEGIS-0 // Mission Control Workbench",
   description: "Zero-Trust Token-Optimal Autonomous Coding & Live-Verification Engine",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -22,7 +28,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased min-h-screen bg-background text-slate-100">{children}</body>
+      <body className="antialiased min-h-[100dvh] bg-background text-slate-100">{children}</body>
     </html>
   );
 }

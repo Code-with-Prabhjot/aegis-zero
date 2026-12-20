@@ -74,28 +74,28 @@ export function Panel1_ASTGraph({
   });
 
   return (
-    <div className="flex flex-col h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
+    <div className="flex flex-col lg:h-full bg-[#0d081c]/75 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(139,92,246,0.08)]">
       {/* Panel Top Header */}
-      <div className="flex flex-wrap items-center justify-between px-4 py-2 bg-[#140b2b]/70 border-b border-purple-500/20 gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center">
+      <div className="flex flex-wrap items-center justify-between px-3 sm:px-4 py-2.5 lg:py-2 bg-[#140b2b]/70 border-b border-purple-500/20 gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
             <GitBranch className="w-3.5 h-3.5 text-cosmicFuchsia" />
           </div>
-          <h2 className="text-xs font-display tracking-wider text-purple-100 uppercase">
+          <h2 className="text-[11px] sm:text-xs font-display tracking-wider text-purple-100 uppercase leading-snug min-w-0">
             01 // AST Dependency Call-Graph &amp; Submodular Pruning
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
           {/* Symbol Search Filter Input */}
-          <div className="relative flex items-center">
+          <div className="relative flex items-center flex-1 sm:flex-none min-w-[140px]">
             <Search className="w-3 h-3 text-purple-400/60 absolute left-2 pointer-events-none" />
             <input
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="Filter AST nodes..."
-              className="bg-[#0b0518] border border-purple-500/30 rounded-lg pl-7 pr-2 py-0.5 text-[11px] font-mono text-purple-100 placeholder-purple-400/40 w-36 sm:w-44 focus:outline-none focus:border-cosmicFuchsia/70 transition-all"
+              className="bg-[#0b0518] border border-purple-500/30 rounded-lg pl-7 pr-6 py-1 sm:py-0.5 text-[11px] font-mono text-purple-100 placeholder-purple-400/40 w-full sm:w-44 focus:outline-none focus:border-cosmicFuchsia/70 transition-all"
             />
             {searchFilter && (
               <button
@@ -108,7 +108,7 @@ export function Panel1_ASTGraph({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
             <button
               onClick={() => setViewMode("all")}
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono transition-all ${
@@ -144,12 +144,12 @@ export function Panel1_ASTGraph({
       </div>
 
       {/* Main Content Area: 60% Left SVG Call-Graph, 40% Right Symbol Inspector */}
-      <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
+      <div className="relative lg:flex-1 grid grid-cols-1 lg:grid-cols-12 lg:min-h-0 lg:overflow-hidden">
         {/* LEFT COLUMN: 60% -> Interactive SVG Canvas + Flamegraph */}
-        <div className="lg:col-span-7 flex flex-col h-full min-h-0 border-b lg:border-b-0 lg:border-r border-purple-500/20">
+        <div className="lg:col-span-7 flex flex-col lg:h-full min-w-0 lg:min-h-0 border-b lg:border-b-0 lg:border-r border-purple-500/20">
           {/* Interactive SVG Call-Graph Canvas with Drag-Pan & Zoom */}
           <div
-            className={`flex-1 min-h-0 relative overflow-hidden bg-[#070412]/80 select-none ${
+            className={`h-[300px] sm:h-[360px] lg:h-auto lg:flex-1 lg:min-h-0 relative overflow-hidden bg-[#070412]/80 select-none ${
               isPanning ? "cursor-grabbing" : "cursor-grab"
             }`}
             onMouseDown={handleMouseDown}
@@ -416,8 +416,8 @@ export function Panel1_ASTGraph({
               </g>
             </svg>
 
-            {/* Canvas Floating Legend */}
-            <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-2.5 bg-[#0d081c]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-purple-500/25 text-[10px] font-mono text-purple-200 shadow-lg">
+            {/* Canvas Floating Legend (Desktop) */}
+            <div className="hidden sm:flex absolute bottom-3 left-3 flex-wrap items-center gap-2.5 bg-[#0d081c]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-purple-500/25 text-[10px] font-mono text-purple-200 shadow-lg">
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]" />
                 <span className="text-emerald-300 font-semibold">S* Active Context</span>
@@ -431,10 +431,23 @@ export function Panel1_ASTGraph({
             </div>
           </div>
 
+          {/* Mobile Canvas Legend Bar (Below graph so no AST node is obstructed) */}
+          <div className="sm:hidden flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-[#0b0618]/95 border-t border-purple-500/15 text-[10px] font-mono text-purple-200">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]" />
+              <span className="text-emerald-300 font-semibold">S* Active Context</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-purple-900/80 border border-purple-500/60" />
+              <span className="text-purple-300">Pruned 1-Line Stub</span>
+            </span>
+            <span className="text-cosmicFuchsia font-medium">Submodular Knapsack</span>
+          </div>
+
           {/* Token Flamegraph Footer Bar */}
-          <div className="px-4 py-2.5 bg-[#0a0517]/95 border-t border-purple-500/20">
-            <div className="flex flex-wrap items-center justify-between text-xs font-mono mb-1.5">
-              <div className="flex items-center gap-2">
+          <div className="px-3 sm:px-4 py-2.5 bg-[#0a0517]/95 border-t border-purple-500/20">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-mono mb-1.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
                 <Layers className="w-3.5 h-3.5 text-cosmicFuchsia" />
                 <span className="font-semibold text-purple-100">
                   {mode === "developer" ? "Context Knapsack Flamegraph:" : "Context Optimization:"}
@@ -467,7 +480,7 @@ export function Panel1_ASTGraph({
             </div>
 
             {mode === "developer" && (
-              <div className="flex justify-between items-center text-[10px] font-mono text-purple-300/60 mt-1">
+              <div className="flex flex-wrap justify-between items-center gap-1 text-[10px] font-mono text-purple-300/60 mt-1">
                 <span>0 tokens</span>
                 <span className="text-purple-300/80">1-Line Stubs Replaced -{tokenSavingsPct}% Context</span>
                 <span>Ceiling B_context: 8,000 tok</span>
@@ -477,7 +490,7 @@ export function Panel1_ASTGraph({
         </div>
 
         {/* RIGHT COLUMN: 40% -> Spacious Symbol Inspector */}
-        <div className="lg:col-span-5 flex flex-col h-full min-h-0 bg-[#0b0618]/90 overflow-hidden p-4 space-y-3">
+        <div className="lg:col-span-5 flex flex-col lg:h-full min-w-0 lg:min-h-0 bg-[#0b0618]/90 lg:overflow-hidden p-3 sm:p-4 space-y-3">
           {!selectedNode ? (
             <div className="flex flex-col items-center justify-center h-full text-center p-6 space-y-3">
               <Code2 className="w-8 h-8 text-purple-400/40" />
@@ -487,16 +500,16 @@ export function Panel1_ASTGraph({
             </div>
           ) : (
             <>
-              {/* Header */}
-          <div className="flex items-center justify-between pb-2.5 border-b border-purple-500/20">
-            <div className="flex items-center gap-2">
-              <Code2 className="w-4 h-4 text-cosmicFuchsia" />
+          {/* Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-purple-500/20">
+            <div className="flex items-center gap-2 min-w-0">
+              <Code2 className="w-4 h-4 text-cosmicFuchsia flex-shrink-0" />
               <span className="text-xs font-display tracking-wider text-purple-100 uppercase">
                 Symbol Inspector
               </span>
             </div>
             <span
-              className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold ${
+              className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold whitespace-nowrap ${
                 selectedNode.selected
                   ? "bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.25)]"
                   : "bg-purple-950/60 border border-purple-500/40 text-purple-300"
@@ -507,8 +520,8 @@ export function Panel1_ASTGraph({
           </div>
 
           {/* Symbol Meta Grid */}
-          <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-            <div className="bg-[#120a26]/80 p-2.5 rounded-xl border border-purple-500/20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div className="bg-[#120a26]/80 p-2.5 rounded-xl border border-purple-500/20 min-w-0">
               <span className="text-[10px] text-purple-300/60 block mb-0.5">Symbol Name</span>
               <p className="font-bold text-white truncate" title={selectedNode.name}>
                 {selectedNode.name}
@@ -517,7 +530,7 @@ export function Panel1_ASTGraph({
                 Type: {selectedNode.type}
               </span>
             </div>
-            <div className="bg-[#120a26]/80 p-2.5 rounded-xl border border-purple-500/20">
+            <div className="bg-[#120a26]/80 p-2.5 rounded-xl border border-purple-500/20 min-w-0">
               <span className="text-[10px] text-purple-300/60 block mb-0.5">File Location</span>
               <p className="font-mono text-purple-200 truncate" title={selectedNode.file}>
                 {selectedNode.file}
@@ -530,26 +543,26 @@ export function Panel1_ASTGraph({
 
           {/* Token Economics Cards (Developer) or Clean Savings Summary (Simple) */}
           {mode === "developer" ? (
-            <div className="grid grid-cols-3 gap-2 text-center font-mono">
-              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center font-mono">
+              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
                 <span className="text-[9px] text-purple-300/60 block uppercase">Raw Cost</span>
-                <span className="text-white font-bold text-xs">{selectedNode.tokenCost} tok</span>
+                <span className="text-white font-bold text-[11px] sm:text-xs">{selectedNode.tokenCost} tok</span>
               </div>
-              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
                 <span className="text-[9px] text-purple-300/60 block uppercase">Pruned Cost</span>
-                <span className="text-brandGreen font-bold text-xs">
+                <span className="text-brandGreen font-bold text-[11px] sm:text-xs">
                   {selectedNode.selected ? selectedNode.tokenCost : selectedNode.stubTokenCost} tok
                 </span>
               </div>
-              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20">
+              <div className="bg-[#120a26]/70 p-2 rounded-xl border border-purple-500/20 min-w-0">
                 <span className="text-[9px] text-purple-300/60 block uppercase">Token Savings</span>
-                <span className="text-cosmicFuchsia font-bold text-xs">
+                <span className="text-cosmicFuchsia font-bold text-[11px] sm:text-xs">
                   {selectedNode.selected ? "0 tok" : `-${selectedNode.tokensSaved} tok`}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="bg-[#120a26]/80 px-3 py-2 rounded-xl border border-purple-500/20 flex items-center justify-between text-xs font-mono">
+            <div className="bg-[#120a26]/80 px-3 py-2 rounded-xl border border-purple-500/20 flex flex-wrap items-center justify-between gap-1 text-xs font-mono">
               <span className="text-purple-300/70">Context Impact:</span>
               <span className={selectedNode.selected ? "text-emerald-400 font-bold" : "text-cosmicFuchsia font-bold"}>
                 {selectedNode.selected ? "Full Symbol Retained (Core Context)" : `1-Line Stub (-${selectedNode.tokensSaved} tok saved)`}
@@ -558,12 +571,12 @@ export function Panel1_ASTGraph({
           )}
 
           {/* Spacious Code Viewer */}
-          <div className="flex-1 min-h-0 flex flex-col bg-[#06030e] rounded-xl border border-purple-500/25 overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-1.5 bg-[#130a26]/80 border-b border-purple-500/20 text-[11px] font-mono">
+          <div className="lg:flex-1 lg:min-h-0 flex flex-col bg-[#06030e] rounded-xl border border-purple-500/25 overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 bg-[#130a26]/80 border-b border-purple-500/20 text-[11px] font-mono">
               <span className="text-purple-300/70">
                 {mode === "developer" ? "Context Representation" : "Source Code View"}
               </span>
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 {mode === "developer" ? (
                   <>
                     <button
@@ -624,8 +637,8 @@ export function Panel1_ASTGraph({
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 p-3 overflow-auto">
-              <pre className="text-xs font-mono text-purple-100 leading-relaxed whitespace-pre font-normal">
+            <div className="lg:flex-1 min-h-[190px] max-h-[340px] lg:max-h-none lg:min-h-0 p-3 overflow-auto">
+              <pre className="text-[11px] sm:text-xs font-mono text-purple-100 leading-relaxed whitespace-pre font-normal">
                 {codeTab === "active"
                   ? selectedNode.selected
                     ? selectedNode.fullCode
@@ -639,7 +652,7 @@ export function Panel1_ASTGraph({
 
           {/* Submodular Guarantee Footnote (Developer only) */}
           {mode === "developer" && (
-            <div className="p-2.5 rounded-xl bg-[#120a26]/60 border border-purple-500/20 flex items-center justify-between text-[10px] font-mono text-purple-300/70">
+            <div className="p-2.5 rounded-xl bg-[#120a26]/60 border border-purple-500/20 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-purple-300/70">
               <span className="flex items-center gap-1 text-emerald-400">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Submodular Knapsack Optimal S*

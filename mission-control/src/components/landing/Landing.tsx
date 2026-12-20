@@ -158,6 +158,8 @@ const FAQ = [
 export default function Landing() {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const orbRef = useRef<HTMLDivElement>(null);
   const target = useRef<number[]>([28, 0, 1]);
   const cur = useRef<number[]>([28, 0, 1]);
@@ -195,7 +197,28 @@ export default function Landing() {
     return () => { io.disconnect(); rv.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
+
+  const go = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div className="lp">
@@ -204,12 +227,32 @@ export default function Landing() {
         <div className="orb" ref={orbRef}><div className="orb-halo" /><Orb size={620} /></div>
       </div>
 
-      <header className="pill-nav">
+      <header className="pill-nav" ref={navRef}>
         <a className="logo" onClick={() => go("top")}>AEGIS<i>0</i></a>
-        <nav>
-          {["problem", "prune", "resilience", "fresh", "faq"].map((id) => <a key={id} onClick={() => go(id)}>{SECTIONS.find((s) => s.id === id)!.label}</a>)}
+        <nav aria-label="Primary">
+          <div id="lp-mobile-menu" className={`nav-links ${menuOpen ? "open" : ""}`}>
+            {["problem", "prune", "resilience", "fresh", "faq"].map((id) => (
+              <a key={id} onClick={() => go(id)}>
+                {SECTIONS.find((s) => s.id === id)!.label}
+              </a>
+            ))}
+          </div>
         </nav>
-        <Link className="btn sm" href="/workbench">Launch Mission Control</Link>
+        <div className="nav-actions">
+          <Link className="btn sm nav-cta" href="/workbench">Launch Mission Control</Link>
+          <button
+            type="button"
+            className={`nav-toggle ${menuOpen ? "open" : ""}`}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="lp-mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </header>
 
       <aside className="rail">
